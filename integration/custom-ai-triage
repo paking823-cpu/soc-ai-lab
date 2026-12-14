@@ -1,0 +1,14 @@
+#!/bin/sh
+# Wazuh calls this file. It runs custom-ai-triage.py with Wazuh's own Python
+# if it exists, else with python3 from PATH, and passes every argument along.
+WAZUH_PYTHON=/var/ossec/framework/python/bin/python3
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+SCRIPT="$SCRIPT_DIR/custom-ai-triage.py"
+
+if [ -x "$WAZUH_PYTHON" ]; then
+    PYTHON="$WAZUH_PYTHON"
+else
+    PYTHON=python3
+fi
+
+exec "$PYTHON" "$SCRIPT" "$@"

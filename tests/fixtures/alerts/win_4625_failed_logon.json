@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-10T09:15:02.114+0000",
+  "rule": {
+    "level": 5,
+    "description": "Logon Failure - Unknown user or bad password",
+    "id": "60122",
+    "firedtimes": 1,
+    "mail": false,
+    "groups": ["windows", "windows_security", "authentication_failed"],
+    "mitre": {"id": ["T1531"], "tactic": ["Impact"], "technique": ["Account Access Removal"]}
+  },
+  "agent": {"id": "002", "name": "SYNTH-WIN11", "ip": "192.168.56.20"},
+  "manager": {"name": "synthetic-wazuh"},
+  "id": "1765358102.100001",
+  "decoder": {"name": "windows_eventchannel"},
+  "data": {
+    "win": {
+      "system": {
+        "providerName": "Microsoft-Windows-Security-Auditing",
+        "eventID": "4625",
+        "computer": "SYNTH-WIN11",
+        "channel": "Security",
+        "severityValue": "AUDIT_FAILURE",
+        "message": "\"An account failed to log on.\""
+      },
+      "eventdata": {
+        "targetUserName": "administrator",
+        "targetDomainName": "SYNTH-WIN11",
+        "status": "0xc000006d",
+        "subStatus": "0xc000006a",
+        "logonType": "3",
+        "ipAddress": "192.168.56.10",
+        "ipPort": "0",
+        "workstationName": "kali",
+        "authenticationPackageName": "NTLM",
+        "logonProcessName": "NtLmSsp"
+      }
+    }
+  },
+  "location": "EventChannel"
+}

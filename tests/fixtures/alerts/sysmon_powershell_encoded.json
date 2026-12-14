@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-10T09:31:55.004+0000",
+  "rule": {
+    "level": 12,
+    "description": "SYNTHETIC: Powershell process created with an encoded command",
+    "id": "92057",
+    "firedtimes": 1,
+    "mail": true,
+    "groups": ["sysmon", "sysmon_eid1_detections", "windows"],
+    "mitre": {"id": ["T1059.001", "T1027"], "tactic": ["Execution", "Defense Evasion"], "technique": ["PowerShell", "Obfuscated Files or Information"]}
+  },
+  "agent": {"id": "002", "name": "SYNTH-WIN11", "ip": "192.168.56.20"},
+  "manager": {"name": "synthetic-wazuh"},
+  "id": "1765359115.100123",
+  "decoder": {"name": "windows_eventchannel"},
+  "data": {
+    "win": {
+      "system": {
+        "providerName": "Microsoft-Windows-Sysmon",
+        "eventID": "1",
+        "computer": "SYNTH-WIN11",
+        "channel": "Microsoft-Windows-Sysmon/Operational"
+      },
+      "eventdata": {
+        "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+        "commandLine": "powershell.exe -NoP -W Hidden -Enc VwByAGkAdABlAC0ASABvAHMAdAAgACcAUwBZAE4AVABIAEUAVABJAEMAJwA=",
+        "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+        "parentCommandLine": "cmd.exe /c start.bat",
+        "user": "SYNTH-WIN11\\\\labuser",
+        "integrityLevel": "Medium",
+        "hashes": "SHA256=0000000000000000000000000000000000000000000000000000000000000000",
+        "processId": "4242",
+        "parentProcessId": "4100"
+      }
+    }
+  },
+  "location": "EventChannel"
+}

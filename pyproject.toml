@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "socai"
+version = "0.1.0"
+description = "AI-assisted triage of Wazuh alerts for a home SOC lab (Milestone 1)"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "anthropic>=2.18",
+    "pydantic>=2.7",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+socai = "socai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["socai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

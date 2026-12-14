@@ -1,0 +1,12 @@
+<!--
+  Add inside <ossec_config> in /var/ossec/etc/ossec.conf on the Wazuh manager.
+  Custom integration names must start with "custom-". Wazuh looks for the
+  script at /var/ossec/integrations/custom-ai-triage.
+  <level>10</level> means rule level 10 AND ABOVE (it is a minimum).
+  Confirm these tags for your Wazuh version.
+-->
+<integration>
+  <name>custom-ai-triage</name>
+  <level>10</level>
+  <alert_format>json</alert_format>
+</integration>

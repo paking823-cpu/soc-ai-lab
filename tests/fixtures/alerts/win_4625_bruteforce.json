@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-12-10T09:15:40.502+0000",
+  "rule": {
+    "level": 10,
+    "description": "Multiple Windows Logon Failures",
+    "id": "60204",
+    "frequency": 8,
+    "firedtimes": 1,
+    "mail": false,
+    "groups": ["windows", "windows_security", "authentication_failures"],
+    "mitre": {"id": ["T1110"], "tactic": ["Credential Access"], "technique": ["Brute Force"]}
+  },
+  "agent": {"id": "002", "name": "SYNTH-WIN11", "ip": "192.168.56.20"},
+  "manager": {"name": "synthetic-wazuh"},
+  "id": "1765358140.100042",
+  "previous_output": "SYNTHETIC: 7 earlier 4625 events from 192.168.56.10 for administrator",
+  "decoder": {"name": "windows_eventchannel"},
+  "data": {
+    "win": {
+      "system": {
+        "providerName": "Microsoft-Windows-Security-Auditing",
+        "eventID": "4625",
+        "computer": "SYNTH-WIN11",
+        "channel": "Security",
+        "severityValue": "AUDIT_FAILURE"
+      },
+      "eventdata": {
+        "targetUserName": "administrator",
+        "targetDomainName": "SYNTH-WIN11",
+        "status": "0xc000006d",
+        "subStatus": "0xc000006a",
+        "logonType": "3",
+        "ipAddress": "192.168.56.10",
+        "workstationName": "kali",
+        "authenticationPackageName": "NTLM"
+      }
+    }
+  },
+  "location": "EventChannel"
+}

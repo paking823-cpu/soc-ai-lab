@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-10T09:20:11.870+0000",
+  "rule": {
+    "level": 10,
+    "description": "sshd: brute force trying to get access to the system. Non existent user.",
+    "id": "5712",
+    "frequency": 8,
+    "firedtimes": 1,
+    "mail": false,
+    "groups": ["syslog", "sshd", "authentication_failures"],
+    "mitre": {"id": ["T1110"], "tactic": ["Credential Access"], "technique": ["Brute Force"]}
+  },
+  "agent": {"id": "000", "name": "synthetic-wazuh"},
+  "manager": {"name": "synthetic-wazuh"},
+  "id": "1765358411.100077",
+  "full_log": "Dec 10 09:20:11 synthetic-wazuh sshd[2211]: Invalid user oracle from 192.168.56.10 port 51022",
+  "predecoder": {"program_name": "sshd", "timestamp": "Dec 10 09:20:11", "hostname": "synthetic-wazuh"},
+  "decoder": {"parent": "sshd", "name": "sshd"},
+  "data": {"srcip": "192.168.56.10", "srcport": "51022", "srcuser": "oracle"},
+  "location": "/var/log/auth.log"
+}
